@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Owner-scoped organic growth preferences and daily target settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetDailyFollowers": {
+          "type": "integer"
+        },
+        "niches": {
+          "type": "array",
+          "description": "Up to 8 niche focus keywords."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["conversational", "analytical", "educational", "storytelling"],
+          "maxLength": 32
+        },
+        "dailyMinutes": {
+          "type": "integer",
+          "enum": [15, 30, 45, 60]
+        },
+        "focusPlatform": {
+          "type": "string",
+          "enum": ["instagram", "tiktok", "pinterest", "x", "youtube", "snapchat", "reddit", "other"],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "targetDailyFollowers", "niches", "tone", "dailyMinutes", "focusPlatform", "createdAt", "updatedAt"]
+    },
+    "AudienceSnapshot": {
+      "title": "AudienceSnapshot",
+      "description": "Real fetched audience and engagement snapshot captured from a social platform API.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["instagram", "tiktok", "pinterest", "x", "youtube", "snapchat", "reddit", "other"],
+          "maxLength": 32
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "followers": {
+          "type": "integer"
+        },
+        "following": {
+          "type": "integer"
+        },
+        "postsCount": {
+          "type": "integer"
+        },
+        "engagementRate": {
+          "type": "number"
+        },
+        "avgInteractions": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["public_api", "oauth"],
+          "maxLength": 24
+        },
+        "capturedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "platform", "handle", "followers", "following", "postsCount", "engagementRate", "avgInteractions", "source", "capturedAtIso", "createdAt"]
+    },
+    "DailyPlan": {
+      "title": "DailyPlan",
+      "description": "Daily organic growth checklist targeting +20 followers/day with actual logged delta.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "targetFollowers": {
+          "type": "integer"
+        },
+        "actualGain": {
+          "type": "integer"
+        },
+        "completedItemIds": {
+          "type": "array",
+          "description": "Bounded list of completed action IDs (<= 25)."
+        },
+        "totalCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "dateKey", "targetFollowers", "actualGain", "completedItemIds", "totalCount", "createdAt", "updatedAt"]
+    },
+    "OutreachNote": {
+      "title": "OutreachNote",
+      "description": "Manual interaction reminder for a real follower or peer account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["instagram", "tiktok", "pinterest", "x", "youtube", "snapchat", "reddit", "other"],
+          "maxLength": 32
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "profileUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "done", "skipped"],
+          "maxLength": 16
+        },
+        "createdAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "platform", "handle", "profileUrl", "reason", "status", "createdAtIso", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Owner-scoped organic growth preferences."
+    },
+    "/users/{userId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/AudienceSnapshot" },
+      "description": "Historical real audience and engagement metric snapshots."
+    },
+    "/users/{userId}/dailyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/DailyPlan" },
+      "description": "Daily organic growth checklists and logged follower gains."
+    },
+    "/users/{userId}/outreachQueue/{noteId}": {
+      "schema": { "$ref": "#/entities/OutreachNote" },
+      "description": "Saved peer/follower engagement reminders."
+    }
+  }
+}
